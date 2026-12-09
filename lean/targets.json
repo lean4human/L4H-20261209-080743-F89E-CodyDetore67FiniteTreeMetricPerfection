@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-080743-F89E-CodyDetore67FiniteTreeMetricPerfection",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is every finite tree $T$ $(k,d)$-perfect for all integers $d\\ge 1$ and $2\\le k\\le d+1$? That is, does every nonempty induced subgraph $H$ of $T$ satisfy\n$$\n\\chi^k_d(H)=\\left\\lceil\\frac{\\omega^k_d(H)}{k-1}\\right\\rceil\n$$\nfor every such pair $(k,d)$?",
+          "title": "Cody–Detore Question 6.7 on the metric perfection of finite trees",
+          "value": "The equality would determine the chromatic number of each induced subgraph of a tree from its clique number and the parameter $k$. The paper establishes it for paths and asks whether it persists when trees branch."
+        },
+        "zh": {
+          "statement": "对所有满足 $d\\ge 1$、$2\\le k\\le d+1$ 的整数 $k,d$，每棵有限树 $T$ 都具有 $(k,d)$-完美性吗？也就是问，对上述每组 $(k,d)$，$T$ 的每个非空诱导子图 $H$ 是否都满足\n$$\n\\chi^k_d(H)=\\left\\lceil\\frac{\\omega^k_d(H)}{k-1}\\right\\rceil\n$$\n？",
+          "title": "Cody–Detore 问题 6.7：有限树是否具有度量完美性",
+          "value": "该等式若成立，就可由团数和参数 $k$ 确定树的每个诱导子图的色数。论文证明路径满足该等式，并询问这一等式能否推广到有分支的树。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Brent Cody",
+          "Rose Detore"
+        ],
+        "locator": "arXiv:2601.04351v2, Section 6, p. 21, Question 6.7. Definitions 1.1(2)–(3) and 3.1 are on pp. 2 and 8.",
+        "path": "README.md",
+        "prior_credit": "Cody and Detore posed Question 6.7 and established the tree cases k = 2 and (k,d) = (3,2). TrureTuring refuted the universal assertion in Lean using a tree formed by four length-four paths with a common endpoint.",
+        "revision": "23ddde35f05100aad5416766a54dd5b987a9ae5b",
+        "sha256": "6de7df4fb8d6b12c4ea064a433947495275089c63ab4c2e04c723ff33b2dcae2"
+      },
+      "state": "preparing",
+      "target_digest": "188d96bc7f3f0e8e892d1561c16191766ae5cf78c38c2fe3c366704db8d4206e"
+    }
+  }
 }
