@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-vertex tree and trees of arbitrary finite order and branching are covered.",
+      "clause": "finite-trees",
+      "conclusion": "The assertion applies the perfection equation to each allowed induced subgraph and parameter pair of every such T.",
+      "definitions": "Mathlib IsTree requires a connected, acyclic simple graph, which is the finite tree of Question 6.7 once the vertex type is finite.",
+      "dependencies": "The carrier uses Mathlib SimpleGraph, Finite and IsTree. Taking a graph on Fin n accommodates every finite vertex set up to relabeling.",
+      "hypotheses": "Finite V restricts the order to be finite. IsTree imposes no bound on order, degree, or diameter.",
+      "nonvacuity": "Relabel any finite tree by a type Fin n. The one-vertex tree already gives an instance of the hypotheses.",
+      "quantifiers": "The target quantifies over every finite vertex type V and every simple graph T on V satisfying treehood.",
+      "scope_and_credit": "Question 6.7, page 21, makes the finite-tree restriction. Corollary 3.5 and Proposition 3.6 establish particular parameter cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Disconnected induced forests, singleton induced subgraphs, and H = T are included. Definition 3.1 leaves its empty-graph convention implicit. With a positive palette the empty graph has chromatic number one and clique number zero.",
+      "clause": "induced-subgraphs",
+      "conclusion": "The extrema in the target are computed in H, which ranges over all nonempty induced subgraphs up to relabeling.",
+      "definitions": "The image of the injection e is a vertex subset of T. The two directions of the adjacency equivalence identify H with the graph induced on that image.",
+      "dependencies": "The implication uses the ordinary induced adjacency relation. Proposition 3.6 explicitly treats the components of an induced forest.",
+      "hypotheses": "Nonempty W is explicit in Lean and in the frozen statement. DecidableEq W is available on every finite carrier and serves to form finite vertex sets.",
+      "nonvacuity": "A nonempty vertex subset with its induced graph supplies its subtype inclusion. For the full vertex set the identity embedding supplies a direct witness.",
+      "quantifiers": "Every finite nonempty graph H and every embedding e are quantified, with the adjacency equivalence required for all vertex pairs.",
+      "scope_and_credit": "Definition 3.1, page 8, writes every induced subgraph. The frozen reading makes the nonempty convention explicit. The TrureTuring counterexample takes H = T, so it also refutes the question when the empty graph is included.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The printed question says all positive integers k,d. Definition 3.1 supplies its range. At k = 1 the ceiling's denominator is zero. For k > d + 1 the page 3 formulas make the equality automatic on nonempty graphs if extended to that range.",
+      "clause": "admissible-parameters",
+      "conclusion": "The equality is asserted at every admissible pair such as (2,1), (3,2), and (4,8).",
+      "definitions": "The natural numbers satisfying the three inequalities are exactly the positive integer parameters in the range of Definition 3.1.",
+      "dependencies": "Definition 3.1 fixes the integers for which its perfection predicate is defined and guarantees k − 1 is positive.",
+      "hypotheses": "The premises require d ≥ 1, k ≥ 2, and k ≤ d + 1, including both endpoints of the range for k.",
+      "nonvacuity": "The parameter domain contains (2,1) and the counterexample pair (4,8), where 2 ≤ 4 ≤ 9.",
+      "quantifiers": "Both parameters are universally quantified for each eligible T and H.",
+      "scope_and_credit": "Cody and Detore supply the parameter convention on page 8. TrureTuring uses an admissible pair to give a negative answer to the universal question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no walk between distinct components of H. The zero-edge walk at a vertex is allowed and can never violate the coloring rule for k ≥ 2.",
+      "clause": "bounded-geodesics",
+      "conclusion": "Both the clique witness and the color constraint use shortest paths in the induced graph H.",
+      "definitions": "A walk with length equal to the endpoint distance is a shortest path, since any repeated vertex would allow deletion of a positive-length closed subwalk.",
+      "dependencies": "Mathlib SimpleGraph.Walk, dist, length and support express the same adjacency, edge count and path membership as Definition 1.1.",
+      "hypotheses": "The walk belongs to the graph supplied to the predicate, and the inclusive upper bound on edge length is d.",
+      "nonvacuity": "For connected endpoints a shortest walk exists. Along any selected edge a one-edge walk already attains the distance.",
+      "quantifiers": "The geodesic predicate tests each native walk between its own endpoints. Its two uses quantify paths in the same graph H.",
+      "scope_and_credit": "Cody and Detore use bounded shortest paths in Definition 1.1, page 2, and use the subgraph metric in Definition 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every set with fewer than k vertices satisfies the subset condition. The largest set can therefore have size smaller than k when no bounded path has k vertices.",
+      "clause": "clique-number",
+      "conclusion": "The variable ω takes precisely the clique number because every vertex subset is finite and the source supremum is attained.",
+      "definitions": "MetricClique encodes the subset condition. CliqueSize collects the attained sizes, and IsGreatest selects their attained maximum.",
+      "dependencies": "This definition uses Finset card and subset, walk support, Geodesic, CliqueSize and the maximum characterization IsGreatest.",
+      "hypotheses": "The condition tests sets of exactly k distinct vertices, uses one bounded geodesic for the whole chosen subset, and measures it in H.",
+      "nonvacuity": "The empty set qualifies for k ≥ 2 and supplies an attained size. The finite vertex count bounds all attained sizes.",
+      "quantifiers": "For each k-element U in S the target permits its own endpoints and path, and requires all vertices of U on that one path.",
+      "scope_and_credit": "Definition 1.1(3), page 2, supplies the clique condition and supremum. The value nine at (4,8) belongs to the TrureTuring counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If every bounded geodesic has fewer than k vertices, the one-color map suffices and the least positive palette is one.",
+      "clause": "chromatic-number",
+      "conclusion": "The variable χ is the least positive palette size of a proper vertex coloring, as in Definition 1.1(2).",
+      "definitions": "Fin c represents c color labels. The filter counts distinct support vertices of that color. HasColoring imposes c > 0 and IsLeast selects the least admissible size.",
+      "dependencies": "The graph walk support, finite-set filter, Fin labels, HasColoring and IsLeast express the positive minimum from Definition 1.1(2).",
+      "hypotheses": "Each count is strictly below k. Palettes need only be positive and may contain unused labels.",
+      "nonvacuity": "For nonempty finite H, a distinct color for each vertex supplies a positive admissible palette because k ≥ 2.",
+      "quantifiers": "A coloring labels every vertex. Proper tests every bounded geodesic and every label, and HasColoring existentially quantifies the coloring for each palette size.",
+      "scope_and_credit": "Definition 1.1(2), page 2, supplies the positive palette and same-color count. The value four at (4,8) comes from TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 2 the right side is ω. For a single vertex the extrema both equal one and the ceiling is one for every admissible k.",
+      "clause": "perfection-equality",
+      "conclusion": "The target states the affirmative perfection equality. The upstream result proves the negation of this full assertion.",
+      "definitions": "IsGreatest and IsLeast require attainment and uniquely identify both numbers. For m = k − 1 > 0, natural division of ω + m − 1 by m computes the required ceiling.",
+      "dependencies": "Definition 3.1 uses equality in the clique lower bound of Proposition 2.3. The adapter uses the upstream theorem result to negate the definitionally equal claim.",
+      "hypotheses": "Finiteness gives the clique maximum and a finite admissible palette. The lower bound k ≥ 2 makes the ceiling conversion valid.",
+      "nonvacuity": "The extrema are well defined on every allowed H. At the admissible pair (4,8), the 17-vertex witness has χ = 4 and ceiling of 9/3 equal to 3.",
+      "quantifiers": "The existence of the two extrema and their equality is asserted for each T, H and admissible pair k,d.",
+      "scope_and_credit": "Question 6.7 is Cody and Detore's question in v2. The exact Lean counterexample is TrureTuring's result at 837f9c718ae0607cf45876459311ba4677717d22.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cb1bd34302652b5974af6eb3c948840109c0e695b316d42d624c5f3c9efe0fe6",
+  "repository": "lean4human/L4H-20261209-080743-F89E-CodyDetore67FiniteTreeMetricPerfection",
+  "reviewer_operation": "site-review-H5Gdp6PChCuIRUXFgfBbn6pimblaeBXEu2LDfQwunHM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 6.7, page 21, asks whether every finite tree is k,d-perfect. Definition 3.1, page 8, fixes the admissible parameters and the ceiling equality on induced subgraphs. Definition 1.1(2)–(3), page 2, fixes the color and clique predicates using paths bounded by d. The frozen manuscript makes the nonempty convention explicit, and Lean covers every nonempty induced subgraph up to relabeling, including disconnected ones and the entire tree. The empty graph gives a tautological extra case with the zero chromatic number convention, or an automatic violation with the positive palette convention. The frozen nonempty formulation is the substantive question in both readings and the fixed witness is a nonempty induced subgraph. For each eligible H both extrema exist, and the natural quotient is the exact ceiling because k − 1 is positive. The paper establishes particular tree and path cases. The complete negative answer uses the later TrureTuring result on the 17-vertex tree, taking H equal to T.",
+  "source_digest": "6de7df4fb8d6b12c4ea064a433947495275089c63ab4c2e04c723ff33b2dcae2",
+  "target_id": "proposition"
+}

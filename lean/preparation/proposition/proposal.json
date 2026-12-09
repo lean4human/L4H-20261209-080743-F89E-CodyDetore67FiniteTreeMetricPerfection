@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is every finite tree $T$ $(k,d)$-perfect for all integers $d\\ge 1$ and $2\\le k\\le d+1$?",
+      "id": "finite-trees",
+      "lean_fragment": "∀ (V W : Type) [Finite V] [Finite W] [Nonempty W] [DecidableEq W]\n    (T : SimpleGraph V) (H : SimpleGraph W) (e : W ↪ V),\n    T.IsTree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The induced subgraph may be disconnected or equal to $T$.",
+      "id": "induced-subgraphs",
+      "lean_fragment": "(T : SimpleGraph V) (H : SimpleGraph W) (e : W ↪ V),\n    T.IsTree → (∀ a b, H.Adj a b ↔ T.Adj (e a) (e b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such pair $(k,d)$?",
+      "id": "admissible-parameters",
+      "lean_fragment": "∀ k d : ℕ, 1 ≤ d → 2 ≤ k → k ≤ d + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A bounded geodesic is a shortest path in $H$ with at most $d$ edges.",
+      "id": "bounded-geodesics",
+      "lean_fragment": "p.length = G.dist a b ∧ p.length ≤ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $(k,d)$-clique number $\\omega^k_d(H)$ is the largest size of a vertex set whose every $k$-element subset lies on some bounded geodesic. The geodesic may depend on the subset.",
+      "id": "clique-number",
+      "lean_fragment": "∀ U : Finset V, U ⊆ S → U.card = k →\n    ∃ (a b : V) (p : G.Walk a b), CodyDetoreQuestion67.Geodesic p d ∧\n      ∀ x ∈ U, x ∈ p.support",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $(k,d)$-chromatic number $\\chi^k_d(H)$ is the least positive palette size allowing a vertex coloring in which each bounded geodesic contains fewer than $k$ vertices of any one color.",
+      "id": "chromatic-number",
+      "lean_fragment": "∀ (a b : V) (p : G.Walk a b), CodyDetoreQuestion67.Geodesic p d → ∀ j : Fin c,\n    (p.support.toFinset.filter fun x => f x = j).card < k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\chi^k_d(H)=\\left\\lceil\\frac{\\omega^k_d(H)}{k-1}\\right\\rceil\n$$",
+      "id": "perfection-equality",
+      "lean_fragment": "∃ ω χ : ℕ, IsGreatest (CodyDetoreQuestion67.CliqueSize H k d) ω ∧\n      IsLeast {c | CodyDetoreQuestion67.HasColoring H k d c} χ ∧\n      χ = (ω + (k - 2)) / (k - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-23ddde35f05100aad5416766a54dd5b987a9ae5b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the affirmative answer to Question 6.7 for every admissible parameter pair and every nonempty induced subgraph of every finite tree, with both invariants measured in that subgraph.",
+      "credit": "Brent Cody and Rose Detore posed Question 6.7 in arXiv:2601.04351v2 and establish the tree cases k = 2 and (k,d) = (3,2) in Corollary 3.5 and Proposition 3.6. TrureTuring gives a full Lean refutation using a 17-vertex tree at (4,8).",
+      "motivation": "Equality would recover the least bounded-geodesic coloring palette of every induced subgraph of a finite tree from its bounded-geodesic clique number and k. Corollary 4.5 shows why paths are a natural starting case.",
+      "statement": "Is every finite tree $T$ $(k,d)$-perfect for all integers $d\\ge 1$ and $2\\le k\\le d+1$? That is, does every nonempty induced subgraph $H$ of $T$ satisfy\n$$\n\\chi^k_d(H)=\\left\\lceil\\frac{\\omega^k_d(H)}{k-1}\\right\\rceil\n$$\nfor every such pair $(k,d)$?",
+      "title": "Cody–Detore Question 6.7 on the metric perfection of finite trees"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化问题 6.7 的肯定断言，涵盖每棵有限树的每个非空诱导子图及定义 3.1 允许的所有参数，并在诱导子图内计算两个不变量。",
+      "credit": "Brent Cody 与 Rose Detore 在 arXiv:2601.04351v2 提出问题 6.7，并在推论 3.5 与命题 3.6 给出树的 k = 2 与 (k,d) = (3,2) 情形。TrureTuring 给出 (4,8) 时的 17 顶点树反例及 Lean 否证。",
+      "motivation": "若等式成立，就可由团数和参数 k 确定有限树任一非空诱导子图的最小染色调色板。推论 4.5 在路径上建立了这一等式。",
+      "statement": "对所有满足 $d\\ge 1$、$2\\le k\\le d+1$ 的整数 $k,d$，每棵有限树 $T$ 都具有 $(k,d)$-完美性吗？也就是问，对上述每组 $(k,d)$，$T$ 的每个非空诱导子图 $H$ 是否都满足\n$$\n\\chi^k_d(H)=\\left\\lceil\\frac{\\omega^k_d(H)}{k-1}\\right\\rceil\n$$\n？",
+      "title": "Cody–Detore 问题 6.7：有限树是否具有度量完美性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-080743-F89E-CodyDetore67FiniteTreeMetricPerfection",
+  "review_scope": {
+    "boundary_cases": "Singletons and disconnected subgraphs remain in scope. Definition 3.1 says every induced subgraph and leaves the empty convention implicit. With a positive palette the empty graph has χ = 1 and ω = 0. With a zero palette convention the empty case gives 0 = 0. The 17-vertex witness gives the same negative answer under either reading.",
+    "correspondence": {
+      "conclusion": "The least positive coloring palette equals the ceiling of the maximum clique size divided by k − 1 for every quantified case.",
+      "correspondence": "An embedding with an adjacency equivalence presents an induced subgraph. Shortest walks are shortest paths, and support.toFinset counts vertices. IsGreatest and IsLeast select the finite maximum and positive minimum, and the natural division formula computes the ceiling.",
+      "definitions": "The bounded shortest paths of H define both invariants. Every k-element subset of a clique has a bounded geodesic witness, and each bounded geodesic in a proper coloring has fewer than k vertices of any one color.",
+      "hypotheses": "T is a finite simple tree. H is any nonempty induced subgraph up to relabeling, including a disconnected forest or T itself. The integer parameters satisfy d ≥ 1 and 2 ≤ k ≤ d + 1.",
+      "reviewer": "site-review-H5Gdp6PChCuIRUXFgfBbn6pimblaeBXEu2LDfQwunHM",
+      "scope": "The frozen target follows Question 6.7 in the parameter range of Definition 3.1 with the nonempty induced-subgraph convention. Its whole-tree counterexample also refutes the reading that admits empty induced subgraphs. Question 6.6 separately asks for a characterization of (3,2)-perfect graphs.",
+      "source_statement": "Brent Cody and Rose Detore, Metric general position extensions of classical graph invariants and perfection, arXiv:2601.04351v2, Section 6, Question 6.7, printed and PDF page 21. Definition 1.1(2)–(3) is on page 2 and Definition 3.1 is on page 8."
+    },
+    "dependencies": "The target imports Mathlib for graphs, finite sets, and the extremum predicates. The separate Lean disproof imports CodyDetoreQuestion67Refutation.result from TrureTuring commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "domains": "Every finite graph can be labeled on a Type-level finite carrier. Every nonempty induced vertex subset gives an eligible W, with decidable equality and the inclusion embedding.",
+    "nonvacuity": "The empty clique supplies an attained size bounded by the finite vertex count. A distinct label for every vertex supplies a proper positive palette. The identity embedding and (4,8) in the certified example meet all antecedents.",
+    "preparer": "site-publication-23ddde35f05100aad5416766a54dd5b987a9ae5b",
+    "reviewer": "site-review-H5Gdp6PChCuIRUXFgfBbn6pimblaeBXEu2LDfQwunHM",
+    "source_sha256": "6de7df4fb8d6b12c4ea064a433947495275089c63ab4c2e04c723ff33b2dcae2",
+    "target_digest": "188d96bc7f3f0e8e892d1561c16191766ae5cf78c38c2fe3c366704db8d4206e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Brent Cody",
+      "Rose Detore"
+    ],
+    "locator": "arXiv:2601.04351v2, Section 6, p. 21, Question 6.7. Definitions 1.1(2)–(3) and 3.1 are on pp. 2 and 8.",
+    "path": "README.md",
+    "prior_credit": "Cody and Detore posed Question 6.7 and established the tree cases k = 2 and (k,d) = (3,2). TrureTuring refuted the universal assertion in Lean using a tree formed by four length-four paths with a common endpoint.",
+    "revision": "23ddde35f05100aad5416766a54dd5b987a9ae5b",
+    "sha256": "6de7df4fb8d6b12c4ea064a433947495275089c63ab4c2e04c723ff33b2dcae2"
+  },
+  "source_digest": "6de7df4fb8d6b12c4ea064a433947495275089c63ab4c2e04c723ff33b2dcae2",
+  "sources": {
+    "README.md": {
+      "sha256": "6de7df4fb8d6b12c4ea064a433947495275089c63ab4c2e04c723ff33b2dcae2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A shortest walk in its own graph with at most `d` edges. -/\ndef CodyDetoreQuestion67.Geodesic {V : Type*} {G : SimpleGraph V} {a b : V}\n    (p : G.Walk a b) (d : ℕ) : Prop :=\n  p.length = G.dist a b ∧ p.length ≤ d\n\n/-- Every `k`-element subset lies on one bounded geodesic. -/\ndef CodyDetoreQuestion67.MetricClique {V : Type*} (G : SimpleGraph V) (k d : ℕ)\n    (S : Finset V) : Prop :=\n  ∀ U : Finset V, U ⊆ S → U.card = k →\n    ∃ (a b : V) (p : G.Walk a b), CodyDetoreQuestion67.Geodesic p d ∧\n      ∀ x ∈ U, x ∈ p.support\n\n/-- Each color occurs on fewer than `k` distinct vertices of any bounded geodesic. -/\ndef CodyDetoreQuestion67.Proper {V : Type*} [DecidableEq V] (G : SimpleGraph V) (k d : ℕ)\n    {c : ℕ} (f : V → Fin c) : Prop :=\n  ∀ (a b : V) (p : G.Walk a b), CodyDetoreQuestion67.Geodesic p d → ∀ j : Fin c,\n    (p.support.toFinset.filter fun x => f x = j).card < k\n\n/-- The positive palette sizes admitting a proper coloring. -/\ndef CodyDetoreQuestion67.HasColoring {V : Type*} [DecidableEq V] (G : SimpleGraph V)\n    (k d c : ℕ) : Prop :=\n  0 < c ∧ ∃ f : V → Fin c, CodyDetoreQuestion67.Proper G k d f\n\n/-- The cardinalities attained by bounded-geodesic cliques. -/\ndef CodyDetoreQuestion67.CliqueSize {V : Type*} (G : SimpleGraph V) (k d : ℕ) : Set ℕ :=\n  {n | ∃ S : Finset V, CodyDetoreQuestion67.MetricClique G k d S ∧ S.card = n}\n\n/-- Cody–Detore Question 6.7. The embedding presents a nonempty induced subgraph. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V W : Type) [Finite V] [Finite W] [Nonempty W] [DecidableEq W]\n    (T : SimpleGraph V) (H : SimpleGraph W) (e : W ↪ V),\n    T.IsTree → (∀ a b, H.Adj a b ↔ T.Adj (e a) (e b)) →\n    ∀ k d : ℕ, 1 ≤ d → 2 ≤ k → k ≤ d + 1 →\n    ∃ ω χ : ℕ, IsGreatest (CodyDetoreQuestion67.CliqueSize H k d) ω ∧\n      IsLeast {c | CodyDetoreQuestion67.HasColoring H k d c} χ ∧\n      χ = (ω + (k - 2)) / (k - 1)\n",
+    "state": "preparing",
+    "target_digest": "188d96bc7f3f0e8e892d1561c16191766ae5cf78c38c2fe3c366704db8d4206e"
+  },
+  "target_id": "proposition"
+}

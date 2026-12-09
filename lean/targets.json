@@ -24,6 +24,30 @@
           "value": "该等式若成立，就可由团数和参数 $k$ 确定树的每个诱导子图的色数。论文证明路径满足该等式，并询问这一等式能否推广到有分支的树。"
         }
       },
+      "review": {
+        "boundary_cases": "Singletons and disconnected subgraphs remain in scope. Definition 3.1 says every induced subgraph and leaves the empty convention implicit. With a positive palette the empty graph has χ = 1 and ω = 0. With a zero palette convention the empty case gives 0 = 0. The 17-vertex witness gives the same negative answer under either reading.",
+        "correspondence": {
+          "conclusion": "The least positive coloring palette equals the ceiling of the maximum clique size divided by k − 1 for every quantified case.",
+          "correspondence": "An embedding with an adjacency equivalence presents an induced subgraph. Shortest walks are shortest paths, and support.toFinset counts vertices. IsGreatest and IsLeast select the finite maximum and positive minimum, and the natural division formula computes the ceiling.",
+          "definitions": "The bounded shortest paths of H define both invariants. Every k-element subset of a clique has a bounded geodesic witness, and each bounded geodesic in a proper coloring has fewer than k vertices of any one color.",
+          "hypotheses": "T is a finite simple tree. H is any nonempty induced subgraph up to relabeling, including a disconnected forest or T itself. The integer parameters satisfy d ≥ 1 and 2 ≤ k ≤ d + 1.",
+          "reviewer": "site-review-H5Gdp6PChCuIRUXFgfBbn6pimblaeBXEu2LDfQwunHM",
+          "scope": "The frozen target follows Question 6.7 in the parameter range of Definition 3.1 with the nonempty induced-subgraph convention. Its whole-tree counterexample also refutes the reading that admits empty induced subgraphs. Question 6.6 separately asks for a characterization of (3,2)-perfect graphs.",
+          "source_statement": "Brent Cody and Rose Detore, Metric general position extensions of classical graph invariants and perfection, arXiv:2601.04351v2, Section 6, Question 6.7, printed and PDF page 21. Definition 1.1(2)–(3) is on page 2 and Definition 3.1 is on page 8."
+        },
+        "dependencies": "The target imports Mathlib for graphs, finite sets, and the extremum predicates. The separate Lean disproof imports CodyDetoreQuestion67Refutation.result from TrureTuring commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "domains": "Every finite graph can be labeled on a Type-level finite carrier. Every nonempty induced vertex subset gives an eligible W, with decidable equality and the inclusion embedding.",
+        "evidence": {
+          "audit_sha256": "e9f0531ef9cf2ba76e8a126f38de5a5633e68c29a5c29f897fb369484c7eaf9c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cb1bd34302652b5974af6eb3c948840109c0e695b316d42d624c5f3c9efe0fe6"
+        },
+        "nonvacuity": "The empty clique supplies an attained size bounded by the finite vertex count. A distinct label for every vertex supplies a proper positive palette. The identity embedding and (4,8) in the certified example meet all antecedents.",
+        "preparer": "site-publication-23ddde35f05100aad5416766a54dd5b987a9ae5b",
+        "reviewer": "site-review-H5Gdp6PChCuIRUXFgfBbn6pimblaeBXEu2LDfQwunHM",
+        "source_sha256": "6de7df4fb8d6b12c4ea064a433947495275089c63ab4c2e04c723ff33b2dcae2",
+        "target_digest": "188d96bc7f3f0e8e892d1561c16191766ae5cf78c38c2fe3c366704db8d4206e"
+      },
       "source": {
         "authors": [
           "Brent Cody",
@@ -35,7 +59,7 @@
         "revision": "23ddde35f05100aad5416766a54dd5b987a9ae5b",
         "sha256": "6de7df4fb8d6b12c4ea064a433947495275089c63ab4c2e04c723ff33b2dcae2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "188d96bc7f3f0e8e892d1561c16191766ae5cf78c38c2fe3c366704db8d4206e"
     }
   }
